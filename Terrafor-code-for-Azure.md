@@ -1,10 +1,19 @@
-Welcome to the terraform_azure_ansible wiki!
+File: provider.tf
+    * Providers information for azure
 
-**Description:** This code is to deploy three virtual machine to setup RabbitMQ cluster with Ansible Playbook.
+`provider "azurerm" {`
 
-**Brief:**
-*  1 Virtual Network and 3 subnets
-*  3 virtual machines with Centos 7.5 latest
+   `version = "=2.20.0"`
 
-Refer file **variables.tfvars** for variable decalaration
+  `features {}`
+
+`}`
+
+`resource "azurerm_resource_group" "rg" {`
+
+  `name     = var.rgname`
+
+  `location = var.location`
+
+`}`
 
