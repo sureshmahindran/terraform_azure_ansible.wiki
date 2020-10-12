@@ -1,9 +1,11 @@
-File: provider.tf
-    * Providers information for azure
+# Terraform Code:
+
+### Step1: Declaring provider information for azure
+### File1: provider.tf
 
 `provider "azurerm" {`
 
-   `version = "=2.20.0"`
+  `version = "=2.20.0"`
 
   `features {}`
 
@@ -16,4 +18,3 @@ File: provider.tf
   `location = var.location`
 
 `}`
-
