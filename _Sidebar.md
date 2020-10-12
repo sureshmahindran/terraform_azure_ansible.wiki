@@ -4,4 +4,4 @@
 
 [Terraform CLI commands](https://github.com/sureshmahindran/terraform_azure_ansible/wiki/Terraform-CLI)
 
-[Terraform manpage](https://www.terraform.io/docs/commands/index.html)
+[Terraform CLI manpage](https://www.terraform.io/docs/commands/index.html)
