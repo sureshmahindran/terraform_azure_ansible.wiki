@@ -9,3 +9,15 @@ Welcome to the terraform_azure_ansible wiki!
 * 3 virtual machines with Centos 7.5 latest
 
 Refer file **variables.tfvars** for variable decalaration
+
+### Commands to Run:
+
+`#terraform init`
+
+`#terraform fmt`
+
+`#terraform plan -out`
+
+`#terraform apply -var-file=variables.tfvars --auto-approve`
+
+
