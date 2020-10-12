@@ -50,9 +50,15 @@ Apply and Auto Approve
 `terraform apply -auto-approve`
 
 Apply and Define New Variables Value
+
 `terraform apply -auto-approve -var tags-repository_url=${GIT_URL}`
 
+### `terraform apply -var-file=foo`
+
+-var-file=foo - Set variables in the Terraform configuration from a variable file. If a terraform.tfvars or any .auto.tfvars files are present in the current directory, they will be automatically loaded. terraform.tfvars is loaded first and the .auto.tfvars files after in alphabetical order. Any files specified by -var-file override any values set automatically from files in the working directory. This flag can be used multiple times.
+
 Apply Only One Module
+
 `terraform apply -target=module.s3`
 
 
