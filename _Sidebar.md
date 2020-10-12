@@ -2,5 +2,6 @@
 
 [Download Code](https://github.com/sureshmahindran/terraform_azure_ansible.git)
 
-[Terraform CLI commands](https://github.com/sureshmahindran/terraform_azure_ansible/wiki/TerraformCLIcommands)
+[Terraform CLI commands](https://github.com/sureshmahindran/terraform_azure_ansible/wiki/Terraform-CLI)
 
+[Terraform manpage](https://www.terraform.io/docs/commands/index.html)
