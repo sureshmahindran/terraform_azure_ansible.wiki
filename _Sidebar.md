@@ -1,1 +1,3 @@
 [Terraform code](https://github.com/sureshmahindran/terraform_azure_ansible/wiki/Terraform-code-for-Azure)
+
+[Download Code](https://github.com/sureshmahindran/terraform_azure_ansible)
