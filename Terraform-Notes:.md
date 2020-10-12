@@ -20,11 +20,13 @@
 
 ### `terraform get -update=true`
 
-When you use modules, the first thing you’ll have to do is to do a  terraform get . This pulls modules into the .terraform directory. Once you do that, unless you do another terraform get -update=true, you’ve essentially vendored those modules.
+* When you use modules, the first thing you’ll have to do is to do a  terraform get . 
+* This pulls modules into the .terraform directory. 
+* Once you do that, unless you do another terraform get -update=true, you’ve essentially vendored those modules.
 
 
-terraform plan 
-Usage: terraform plan [options] [DIR]
+### `terraform plan` 
+> Usage: terraform plan [options] [DIR]
  Generates an execution plan for Terraform.
 
   This execution plan can be reviewed prior to running apply to get a
@@ -32,9 +34,9 @@ Usage: terraform plan [options] [DIR]
   a Terraform plan file, and apply can take this plan file to execute
   this plan exactly.
 
-terraform apply
+### `terraform apply`
 
-Usage: terraform apply [options] [DIR-OR-PLAN]
+> Usage: terraform apply [options] [DIR-OR-PLAN]
 
   Builds or changes infrastructure according to Terraform configuration
   files in DIR.
@@ -43,35 +45,36 @@ Usage: terraform apply [options] [DIR-OR-PLAN]
   and applies the changes appropriately. However, a path to another
   configuration or an execution plan can be provided. Execution plans can be
   used to only execute a pre-determined set of actions.
+
 Apply and Auto Approve
-terraform apply -auto-approve
+`terraform apply -auto-approve`
 
 Apply and Define New Variables Value
-terraform apply -auto-approve -var tags-repository_url=${GIT_URL}
+`terraform apply -auto-approve -var tags-repository_url=${GIT_URL}`
 
 Apply Only One Module
-terraform apply -target=module.s3
+`terraform apply -target=module.s3`
 
 
-terraform destroy
-Usage: terraform destroy [options] [DIR]
+### `terraform destroy`
+> Usage: terraform destroy [options] [DIR]
 
   Destroy Terraform-managed infrastructure.
 
 -target option allows to destroy only one resource, for example, an S3 bucket :
  terraform destroy -target aws_s3_bucket.my_bucket
 
-terraform taint
-Usage: terraform taint [options] <address>
+### `terraform taint`
+> Usage: terraform taint [options] <address>
 
   Manually mark a resource as tainted, forcing a destroy and recreate
   on the next plan/apply.
 
 
 
-terraform console
+### `terraform console`
 
-Usage: terraform console [options] [DIR]
+`Usage: terraform console [options] [DIR]`
 
   Starts an interactive console for experimenting with Terraform
   interpolations.
@@ -82,10 +85,10 @@ Usage: terraform console [options] [DIR]
   using them in future configurations.
 
 
-terraform graph --help
-Usage: terraform graph [options] [DIR]
+### `terraform graph --help`
+> Usage: terraform graph [options] [DIR]
 
-terraform graph | dot –Tpng > graph.png
+`terraform graph | dot –Tpng > graph.png`
 
   Outputs the visual execution graph of Terraform resources according to
   configuration files in DIR (or the current directory if omitted).
@@ -95,17 +98,17 @@ terraform graph | dot –Tpng > graph.png
   to read this format.
 
 
-terraform validate
-Usage: terraform validate [options] [dir]
+### `terraform validate`
+> Usage: terraform validate [options] [dir]
 
   Validate the configuration files in a directory, referring only to the
   configuration and not accessing any remote services such as remote state,
   provider APIs, etc.
 
 
-terraform providers
+### `terraform providers`
 
-Usage: terraform providers [dir]
+> Usage: terraform providers [dir]
 
   Prints out a tree of modules in the referenced configuration annotated with
   their provider requirements.
