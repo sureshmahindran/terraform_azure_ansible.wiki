@@ -1,177 +1,179 @@
 # Terraform Code:
 Note: Please review variable declaration files "variables.tf & variables.tfvars"
 
+***
+
 ## Step1: Declaring provider information for azure
 ## Filename: provider.tf
 
 ### Code:
 
-`provider "azurerm" {`
+provider "azurerm" {
 
-  `version = "=2.20.0"`
+  version = "=2.20.0"
 
-  `features {}`
+  features {}
 
-`}`
+}
+
+resource "azurerm_resource_group" "rg" {
+
+  name     = var.rgname
+
+  location = var.location
+
+}
 
 
-`#Azure resource group
- 
-`resource "azurerm_resource_group" "rg" {`
+***
 
-  `name     = var.rgname`
-
-  `location = var.location`
-
-`}`
 
 ## Step2: Setup network profile - 1 Vnet 3 Subnets  
 
 ### Code:
 
-`#Creating Virtual Network`
+####Creating Virtual Network`
 
-`resource "azurerm_virtual_network" "vnet" {`
+resource "azurerm_virtual_network" "vnet" {
 
-  `name                = var.virtual_network_name`
+  name                = var.virtual_network_name
 
-  `location            = azurerm_resource_group.rg.location`
+  location            = azurerm_resource_group.rg.location
 
-  `resource_group_name = azurerm_resource_group.rg.name`
+  resource_group_name = azurerm_resource_group.rg.name
 
-  `address_space       = ["10.0.0.0/16"]`
+  address_space       = ["10.0.0.0/16"]
 
-`}`
+}
 
+####Create Subnet 
 
-`#Create subnet (Based on the variable "subnet_counter"). In this example 3 subnets will be created`
+resource "azurerm_subnet" "subnet" {
 
-`resource "azurerm_subnet" "subnet" {`
+  count                = var.subnet_counter
 
-  `count                = var.subnet_counter`
-  
-  `name                 = "subnet${count.index + 1}"`
-  
-  `resource_group_name  = azurerm_resource_group.rg.name`
+  name                 = "subnet${count.index + 1}"
 
-  `virtual_network_name = azurerm_virtual_network.vnet.name`
+  resource_group_name  = azurerm_resource_group.rg.name
 
-  `address_prefixes     = ["10.0.${count.index + 1}.0/24"]`
- 
-`}`
+  virtual_network_name = azurerm_virtual_network.vnet.name
 
-`#Create Public IP `
+  address_prefixes     = ["10.0.${count.index + 1}.0/24"]
 
-`resource "azurerm_public_ip" "Public-Ip" {`
+  `# network_security_group_id = azurerm_network_security_group.nsg.id`
 
-  `count               = var.vm_count`
+}
 
-  `name                = "public-ip-${count.index + 1}"`
 
-  `location            = azurerm_resource_group.rg.location`
+####Create Public IPaddress
 
-  `resource_group_name = azurerm_resource_group.rg.name`
+resource "azurerm_public_ip" "Public-Ip" {
 
-  `allocation_method   = "Dynamic"`
+  count               = var.vm_count
 
-`}`
+  name                = "public-ip-${count.index + 1}"
 
+  location            = azurerm_resource_group.rg.location
 
-`#Create network interface and attach Ipaddress configuration`
+  resource_group_name = azurerm_resource_group.rg.name
 
-`resource "azurerm_network_interface" "NIC" {`
+  allocation_method   = "Dynamic"
 
-  `count               = var.vm_count`
+}
 
-  `name                = "ethernet${count.index + 1}"`
+####Create Network Interface
 
-  `location            = azurerm_resource_group.rg.location`
+resource "azurerm_network_interface" "NIC" {
 
-  `resource_group_name = azurerm_resource_group.rg.name`
+  count               = var.vm_count
 
-  `ip_configuration {`
+  name                = "ethernet${count.index + 1}"
 
-    `name                          = "Ipaddress${count.index + 1}"`
+  location            = azurerm_resource_group.rg.location
 
-    `subnet_id                     = azurerm_subnet.subnet[count.index].id`
+  resource_group_name = azurerm_resource_group.rg.name
 
-    `private_ip_address_allocation = "Static"`
+  ip_configuration {
 
-    `private_ip_address   = "10.0.${count.index + 1}.11"`
+    name                          = "Ipaddress${count.index + 1}"
 
-    `public_ip_address_id = azurerm_public_ip.Public-Ip[count.index].id`
+    subnet_id                     = azurerm_subnet.subnet[count.index].id
 
-  `}`
+    private_ip_address_allocation = "Static"
 
-`}`
+    private_ip_address   = "10.0.${count.index + 1}.11"
 
-`#Create Network Security rule. This example used for rabbitMQ port. `
-`#Hence public IP is used in this example so please be careful while allowing ports `
+    public_ip_address_id = azurerm_public_ip.Public-Ip[count.index].id
 
-`resource "azurerm_network_security_group" "nsg" {`
+  }
 
-  `name                = "Network-Security-Rule"`
+}
 
-  `location            = azurerm_resource_group.rg.location`
 
-  `resource_group_name = azurerm_resource_group.rg.name`
+#####Create Network Security Rule
 
-  `security_rule {`
+resource "azurerm_network_security_group" "nsg" {
 
-    `name                       = "SSH"`
+  name                = "Network-Security-Rule"
 
-    `priority                   = 1001`
+  location            = azurerm_resource_group.rg.location
 
-    `direction                  = "Inbound"`
+  resource_group_name = azurerm_resource_group.rg.name
 
-    `access                     = "Allow"`
+  security_rule {
 
-    `protocol                   = "Tcp"`
+    name                       = "SSH"
 
-    `source_port_range          = "*"`
+    priority                   = 1001
 
-    `destination_port_range     = "22"`
+    direction                  = "Inbound"
 
-    `source_address_prefix      = "*"`
+    access                     = "Allow"
 
-    `destination_address_prefix = "*"`
+    protocol                   = "Tcp"
 
-  `}`
+    source_port_range          = "*"
 
-  `security_rule {`
+    destination_port_range     = "22"
 
-    `name                       = "RMQ"`
+    source_address_prefix      = "*"
 
-    `priority                   = 2001`
+    destination_address_prefix = "*"
 
-    `direction                  = "Inbound"`
+  }
 
-    `access                     = "Allow"`
+  security_rule {
 
-    `protocol                   = "Tcp"`
+    name                       = "RMQ"
 
-    `source_port_range          = "*"`
+    priority                   = 2001
 
-    `destination_port_range     = "15672"`
+    direction                  = "Inbound"
 
-    `source_address_prefix      = "*"`
+    access                     = "Allow"
 
-    `destination_address_prefix = "*"`
+    protocol                   = "Tcp"
 
-  `}`
+    source_port_range          = "*"
 
-`}`
+    destination_port_range     = "15672"
 
-`#Associating Network Security Rule to the Subnet resources`
+    source_address_prefix      = "*"
 
-`resource "azurerm_subnet_network_security_group_association" "nsg-association" {`
+    destination_address_prefix = "*"
 
-  `count                     = var.subnet_counter`
+  }
 
-  `subnet_id                 = azurerm_subnet.subnet[count.index].id`
+}
 
-  `network_security_group_id = azurerm_network_security_group.nsg.id`
+####Associating Network Security Rule with Subnet
 
-`}`
+resource "azurerm_subnet_network_security_group_association" "nsg-association" {
 
+  count                     = var.subnet_counter
 
+  subnet_id                 = azurerm_subnet.subnet[count.index].id
+
+  network_security_group_id = azurerm_network_security_group.nsg.id
+
+}
