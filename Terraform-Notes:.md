@@ -9,11 +9,11 @@
 * This sets up all the local data necessary to run Terraform that is typically not committed to version control. 
 * This command is always safe to run multiple times. 
 
-### Init Terraform and Don’t Ask Any Input
+Init Terraform and Don’t Ask Any Input
 
 > `$ terraform init -input=false`
 
-### Change Backend Configuration During the Init
+Change Backend Configuration During the Init
 > `$ terraform init -backend-config=cfg/s3.dev.tf -reconfigure`
 * reconfigure is used in order to tell Terraform to not copy the existing state to the new remote state location.
 
