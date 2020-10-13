@@ -1,4 +1,4 @@
-Welcome to the terraform_azure_ansible wiki!
+# Deploy Azure with Terraform and Ansible to set up RabbitMQ cluster
 
 ### Description: 
       This demo deploys below plan
@@ -21,9 +21,14 @@ Welcome to the terraform_azure_ansible wiki!
 
 Refer file **variables.tfvars** for variable decalaration
 
+
+***
+
 ### SSH Key based authentication for ansible:
 In this demo I have used my public key from /root/.ssh/id_rsa.pub
 Make sure you have generated for you one
+
+***
 
 ### Commands to Run:
 
