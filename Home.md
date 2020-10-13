@@ -11,7 +11,7 @@
 1. Three virtual machines with Centos 7.5 latest [ Creates based on the vm_count declared in variables.tfvars]
 1. Provisioners to generate inventory.yaml file and run ansible playbook
 1. Ansible playbook for RabbitMQ Cluster Setup
-1. Ansible Plays:
+1. Ansible Plays: [Click-here](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/install.yaml) to ansible playbook code.
       * Task: Copies file /etc/hosts to all nodes
       * Roles:
            - On all nodes: Install epel-release 
