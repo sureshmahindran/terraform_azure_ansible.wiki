@@ -1,16 +1,17 @@
 # Deploy Azure with Terraform and Ansible to set up RabbitMQ cluster
 
+[Code ](https://github.com/sureshmahindran/terraform_azure_ansible)
 ### Description: 
-      This demo deploys below plan
+      This demo deploys below plan 
 ***
 
 ### Plan:
  
-1. Create 1 Virtual network and 3 subnets based on subnet_counter  [In this demo "3" subnets are used -- 10.0.1.0/24,10.0.3.0/24,10.0.3.0/24]
-1. Three Public IP address
-1. Three virtual machines with Centos 7.5 latest [ Creates based on the vm_count declared in variables.tfvars]
-1. Provisioners to generate inventory.yaml file and run ansible playbook
-1. Ansible playbook for RabbitMQ Cluster Setup
+1. [Create 1 Virtual network and 3 subnets based on subnet_counter](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/network.tf)  [In this demo "3" subnets are used -- 10.0.1.0/24,10.0.3.0/24,10.0.3.0/24]
+1. [Three Public IP address](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/network.tf) 
+1. [Three virtual machines with Centos 7.5 latest](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/virtualmachine.tf) [ Creates based on the vm_count declared in variables.tfvars]
+1. [Provisioners to generate inventory.yaml file and run ansible playbook](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/provisioner.tf)
+1. [Ansible playbook for RabbitMQ Cluster Setup](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/install.yaml)
 1. Ansible Plays: [Click-here](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/install.yaml) to see ansible playbook code.
       * Task: Copies file /etc/hosts to all nodes
       * Roles:
