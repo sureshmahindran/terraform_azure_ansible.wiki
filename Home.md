@@ -11,6 +11,27 @@
 1. Three virtual machines with Centos 7.5 latest [ Creates based on the vm_count declared in variables.tfvars]
 1. Provisioners to generate inventory.yaml file and run ansible playbook
 1. Ansible playbook for RabbitMQ Cluster Setup
+1. Ansible Plays:
+      * Task: Copies file /etc/hosts to all nodes
+      * Roles:
+           - On all nodes: Install epel-release 
+           - On all nodes: Install erlang 
+           - On all nodes: Install RabbimqServer
+           - On Node1: Starts RabbitMQ Service 
+           - On Node1: Execute a command rabbitmq-plugins
+           - On Node1: Setup ERLANG CACHE
+           - On Node1: restart rabbitmq-server
+           
+           - On Node2&3: Copy erlang file
+           - On Node2&3: restart rabbitmq-server
+           - On Node2&3: rabbitmqctl stop_app
+           - On Node2&3: rabbitmqctl join_cluster rabbit@node01
+           - On Node2&3: rabbitmqctl start_app
+           - On Node2&3: rabbitmqctl cluster_status
+ 
+           - On Node1: Setup Admin user (Refer main.yaml for password under role: admin_user)
+           - On Node1: Setup hapolicy 
+
  
 ***
 
