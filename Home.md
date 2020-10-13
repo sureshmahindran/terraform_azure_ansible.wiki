@@ -12,7 +12,7 @@
 1. [Three virtual machines with Centos 7.5 latest](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/virtualmachine.tf) [ Creates based on the vm_count declared in variables.tfvars]
 1. [Provisioners to generate inventory.yaml file and run ansible playbook](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/provisioner.tf)
 1. [Ansible playbook for RabbitMQ Cluster Setup](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/install.yaml)
-1. Ansible Plays: [Click-here](https://github.com/sureshmahindran/terraform_azure_ansible/blob/main/install.yaml) to see ansible playbook code.
+1. Ansible Plays: 
       * Task: Copies file /etc/hosts to all nodes
       * Roles:
            - On all nodes: Install epel-release 
@@ -89,9 +89,9 @@ Clone to local directory. (Create new directory and run below command under this
 
 `#terraform init`
 
-`#terraform plan`
+`#terraform plan -var-file=variables.tfvars -out terracode.plan`
 
-`#terraform apply -var-file=variables.tfvars --auto-approve`
+`#terraform apply terracode.plan`
 
 
 ***
