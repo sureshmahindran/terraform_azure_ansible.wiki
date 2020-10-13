@@ -1,12 +1,23 @@
 Welcome to the terraform_azure_ansible wiki!
 
 ### Description: 
-      This code is to deploy three virtual machine to setup RabbitMQ cluster with Ansible Playbook. (From Linux Command Line)
+      This demo deploys below plan
+***
 
-### Brief:
+### Plan:
+ 
+* Create 1 Virtual network and 3 subnets based on subnet_counter  [In this demo "3" subnets are used -- 10.0.1.0/24,10.0.3.0/24,10.0.3.0/24]
+* 3 Public IP address
+* 3 virtual machines with Centos 7.5 latest [ Creates based on the vm_count declared in variables.tfvars]
+* Provisioners to generate inventory.yaml file and run ansible playbook
+* Ansible playbook for RabbitMQ Cluster Setup
+ 
+***
 
-* 1 Virtual Network and 3 subnets
-* 3 virtual machines with Centos 7.5 latest
+### Variables declaration: 
+ 
+ file: variables.tfvars
+
 
 Refer file **variables.tfvars** for variable decalaration
 
