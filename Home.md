@@ -1,7 +1,7 @@
 # Deploy Azure with Terraform and Ansible to set up RabbitMQ cluster
 
-[Code ](https://github.com/sureshmahindran/terraform_azure_ansible)
-### Description: This demo deploys below plan 
+### Description: This demo deploys below plan [Code ](https://github.com/sureshmahindran/terraform_azure_ansible)
+ 
 ***
 
 ### Plan:
